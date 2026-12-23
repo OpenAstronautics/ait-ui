@@ -1,0 +1,29 @@
+:root{--ait-surface:#fff;--ait-base:#edf2f6;--ait-fg:#142d42;--ait-subtle:#40586a;--ait-line:#c3cfdb;--ait-pick:#d9f1f2;--ait-accent:#00665b;--ait-neutral:#53677d;--ait-progress:#155da6;--ait-warning:#875600;--ait-danger:#a53728;--ait-success:#006653;--ait-on-fill:#fff}
+:root[data-theme=dark]{--ait-surface:#102337;--ait-base:#091521;--ait-fg:#edf6ff;--ait-subtle:#b6c8dc;--ait-line:#435469;--ait-pick:#193c54;--ait-accent:#73ddc1;--ait-neutral:#b8cce1;--ait-progress:#82c9ff;--ait-warning:#ffd269;--ait-danger:#ffa48c;--ait-success:#82e8c6;--ait-on-fill:#071420}
+:root[data-skin=nasa]{--ait-surface:#fffbf1;--ait-base:#efe6d7;--ait-fg:#243447;--ait-subtle:#4f5b68;--ait-line:#d4c3ac;--ait-pick:#f7dfce;--ait-accent:#963c1c}
+:root[data-skin=oled]{--ait-base:#000;--ait-surface:#090a0c;--ait-fg:#fafafa;--ait-subtle:#c5ccd6;--ait-line:#494f54;--ait-pick:#143a38;--ait-accent:#76e4d4}
+.ait-info,.ait-records{color:var(--ait-fg);font-size:14px;text-align:left}
+.ait-info{padding:10px;user-select:text}.ait-info h2{font-size:22px;margin:8px 0 18px}
+.ait-info dl>div,.ait-records article,.ait-info footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--ait-line)}
+.ait-info dt,.ait-records small,.ait-info small{display:block;color:var(--ait-subtle)}.ait-info dd{margin:0}.ait-info footer{justify-content:flex-end;background:none;height:auto}
+.ait-records article{overflow-wrap:anywhere}.ait-records button{margin:3px}
+
+
+:where(.ait-desktop){display:flex;flex-flow:column;height:100%;overflow:hidden;background:var(--ait-base);color:var(--ait-fg);font:14px "Segoe UI","Microsoft YaHei UI",sans-serif}
+:where(.ait-title,.ait-command,.ait-status){display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ait-line);padding-inline:10px;flex:none}
+:where(.ait-title){height:34px;user-select:none}:where(.ait-command){min-height:44px;background:var(--ait-surface)}
+:where(.ait-center){display:flex;min-height:0;flex:1}:where(.ait-center>main){min-width:0;flex:1;overflow:auto}
+.ait-center>.ait-dock{transition:width .2s cubic-bezier(.2,.75,.25,1),transform .2s,opacity .17s,padding .2s;overflow:hidden}
+:where(.ait-dock){flex:none;width:220px;background:var(--ait-base);border-inline-end:1px solid var(--ait-line)}
+:where(main+.ait-dock){width:265px;background:var(--ait-surface);border-inline-start:1px solid var(--ait-line)}
+.ait-dock.fold{width:0!important;opacity:0;pointer-events:none;padding-inline:0!important;border:none!important}
+:where(.ait-status){min-height:26px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.ait-desktop *{transition:none!important;animation:none!important}}
+
+.ait-tool-title{box-sizing:border-box;display:flex;align-items:center;flex:none;height:34px;padding-left:10px;background:var(--ait-base);color:var(--ait-fg);border-bottom:1px solid var(--ait-line);user-select:none;font:13px "Segoe UI","Microsoft YaHei UI",sans-serif}
+.ait-caption{flex:1;display:flex;align-items:center;gap:9px;min-width:0}
+.ait-caption span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ait-window-buttons{display:flex;height:100%}
+.ait-window-buttons button{background:none;border:0;color:inherit;border-radius:0;width:44px;height:100%;padding:0;display:grid;place-items:center}
+.ait-window-buttons button:hover{background:var(--ait-pick)}
+.ait-window-buttons button[data-win=close]:hover{background:#bd2632;color:white}
