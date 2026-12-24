@@ -4,7 +4,7 @@
 - **Package:** `@ait/ait-ui`
 - **Repository:** `https://github.com/OpenAstronautics/ait-ui`
 - **License:** Apache-2.0
-- **AIT-4L standard commit:** `26a4ace93a57af8e35d4872b6b0fd541b0fd33d2` ([AIT-4L v0.3.0](https://github.com/OpenAstronautics/AITSoftwareCollection/blob/26a4ace93a57af8e35d4872b6b0fd541b0fd33d2/standards/FOUR-LAYER-APPLICATION-ARCHITECTURE.md))
+- **AIT-4L standard commit:** `dc5ba6feebb8302187e3bece629d9853be0b6353` ([AIT-4L v0.3.0](https://github.com/OpenAstronautics/AITSoftwareCollection/blob/dc5ba6feebb8302187e3bece629d9853be0b6353/standards/FOUR-LAYER-APPLICATION-ARCHITECTURE.md))
 
 ## Source mapping
 
