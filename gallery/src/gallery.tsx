@@ -185,7 +185,7 @@ function Gallery() {
             { id: "log", label: text.log, content: <p>{text.queued}</p> },
           ]} activeTab={bottomTab} onTabChange={setBottomTab} open={bottomOpen} onOpenChange={setBottomOpen}
             toggleLabel={text.hidePanel} />}
-          statusBar={<StatusBar ariaLabel={text.status} live="polite" end={<span>0.1.0</span>}>{text[message]}</StatusBar>}
+          statusBar={<StatusBar ariaLabel={text.status} live="polite" end={<span>0.1.1</span>}>{text[message]}</StatusBar>}
           aiPanel={notes ? <AIPanel label={text.assistant} open={notesExpanded} onOpenChange={setNotesExpanded}
             toggleLabel={text.assistant} context={<p>{text.active}</p>}><p>{text.explain}</p></AIPanel> : undefined}
         />
