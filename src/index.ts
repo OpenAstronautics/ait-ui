@@ -13,3 +13,5 @@ export { ColumnResizeHandle, DataGrid, constrainColumnWidth } from "./data-grid.
 export type { ColumnResizeHandleProps, ColumnWidthLimits, DataGridColumn, DataGridProps } from "./data-grid.js";
 
 export * from "./desktop.js";
+
+export * from "./assistant.js";

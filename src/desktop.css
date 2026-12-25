@@ -27,3 +27,32 @@
 .ait-window-buttons button{background:none;border:0;color:inherit;border-radius:0;width:44px;height:100%;padding:0;display:grid;place-items:center}
 .ait-window-buttons button:hover{background:var(--ait-pick)}
 .ait-window-buttons button[data-win=close]:hover{background:#bd2632;color:white}
+
+/* Opt-in, viewport-limited shell. Keep caption and actions reachable at high DPI. */
+.ait-fit-window{box-sizing:border-box;display:flex;flex-direction:column;min-height:0;min-width:0;height:calc(100dvh / var(--ait-zoom,1));max-width:calc(100dvw / var(--ait-zoom,1));overflow:hidden}
+.ait-fit-window :is(.ait-tool-title,.ait-actions){flex:none;min-width:0}
+.ait-fit-window .ait-scroll-body{min-height:0;min-width:0;flex:1;overflow:auto;overflow-wrap:anywhere}
+.ait-fit-window .ait-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.ait-fit-window dialog{box-sizing:border-box;max-height:calc(94dvh / var(--ait-zoom,1));max-width:calc(96dvw / var(--ait-zoom,1));overflow:auto}
+.ait-fit-window :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+.ait-tabs,.ait-tabs [role=tablist],.ait-tab,.ait-assistant-head,.ait-assistant-actions{display:flex;align-items:center;gap:4px;min-width:0}
+.ait-tabs{width:100%;flex:none}
+.ait-tabs [role=tablist]{flex:1;overflow:auto;scrollbar-width:thin}
+.ait-tab{flex:none;gap:0;border-radius:7px}
+.ait-tab:has([aria-selected=true]){background:var(--ait-pick);color:var(--ait-accent)}
+.ait-tabs button{padding:5px 7px;background:none;border:0;color:inherit;white-space:nowrap;max-width:14em;overflow:hidden;text-overflow:ellipsis}
+.ait-tabs button:hover{background:var(--ait-pick)}
+.ait-assistant{box-sizing:border-box;display:flex;flex-direction:column;height:100%;min-height:220px;gap:9px;color:var(--ait-fg);overflow-wrap:anywhere;font-size:14px}
+.ait-assistant-head,.ait-assistant-actions{justify-content:space-between;flex-wrap:wrap}
+.ait-assistant :is(small,summary){color:var(--ait-subtle);font-size:12px}
+.ait-assistant-options{overflow:auto;max-height:45%;flex:none}
+.ait-assistant-options p{color:var(--ait-subtle);margin:0 0 8px;font-size:13px}
+.ait-assistant summary{cursor:pointer}
+.ait-assistant label{display:block;margin:8px 0}
+.ait-assistant input:not([type=checkbox]),.ait-assistant textarea{display:block;box-sizing:border-box;width:100%;min-width:0}
+.ait-assistant textarea{min-height:54px;resize:vertical;max-height:36%;padding:9px}
+.ait-assistant-log{overflow:auto;flex:1 0 60px;scrollbar-width:thin}
+.ait-message{padding:8px;margin-block:5px;border-radius:8px}
+.ait-message.user{background:var(--ait-pick)}
+.ait-message p{margin:3px 0;white-space:pre-wrap}
+.ait-assistant [role=alert]{color:var(--ait-danger)}

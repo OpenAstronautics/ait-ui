@@ -20,3 +20,10 @@ For an existing DOM editor call attachDesktop({root,title,commands,center,panels
 For detached windows mount ToolTitleBar inside a header with class ait-tool-title. Use a frameless native window, provide the title, maximized state and an allowlisted command callback. Keep forms below the 34px header.
 
 Mount one theme per window with applyDesktopTheme(document.documentElement, preference, darkSystem). An empty or obsolete choice follows the OS. Call again when either input changes. Set preference to system to opt back in. Use the resolved skin for accents and the base theme for native controls.
+
+## Assistant dock
+Mount one `AssistantPanel` per session. Pass localized labels and plain message text, and compose with
+`DockTabs` for multiple conversations. Supply callbacks for send, cancel and clear. Remote and context
+controls require explicit opt-in. The application owns the connection and request permissions. Unmount
+closed tabs to release credentials. Import desktop.css and use .ait-fit-window on the root, .ait-scroll-body
+on its flexible middle section and .ait-actions on the wrapping footer. Set --ait-zoom when scaling the root.

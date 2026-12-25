@@ -179,3 +179,11 @@ test("theme defaults to system and preserves explicit choices per window",async(
  applyDesktopTheme(root,"invalid",false);assert.equal(root.dataset.skin,"light")
  applyDesktopTheme(root,"nasa",true);assert.deepEqual(root.dataset,{theme:"light",skin:"nasa"})
 })
+
+import {AssistantPanel,DockTabs} from "../dist/index.js";
+test("assistant messages are text and remote controls require explicit permission",()=>{
+ const html=renderToStaticMarkup(createElement(AssistantPanel,{labels:{title:"Help"},messages:[{role:"user",text:"<i>unsafe</i>"}]}));
+ assert.ok(html.includes("&lt;i&gt;unsafe&lt;/i&gt;"));assert.ok(!html.includes("password"));
+ const tabs=renderToStaticMarkup(createElement(DockTabs,{items:[{id:"one",title:"First"}],active:"one",closeLabel:"Close",addLabel:"Add"}));
+ assert.ok(tabs.includes('aria-selected="true"'));
+});
