@@ -30,3 +30,7 @@ npm pack --pack-destination ./dist-pack
 ## 许可证
 
 本仓库采用 [Apache License 2.0](LICENSE) 开源许可，详见 [NOTICE](NOTICE)。所有示例与测试数据均为合成数据。
+
+## Assistant 0.3
+
+AssistantPanel 支持连接预设、建议问题和只读上下文预览。默认使用本地查询。切换连接时清除密钥和共享授权，产品负责网络请求、授权校验和会话销毁。

@@ -30,3 +30,7 @@ See [DESKTOP.md](DESKTOP.md) for the desktop shell recipe, [ARCHITECTURE.md](ARC
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE). All gallery examples and unit fixtures use synthetic data only.
+
+## Assistant 0.3
+
+Pass localized provider presets, suggested questions and a read-only context preview to AssistantPanel. The panel starts locally. Changing the destination clears the password and sharing consent. The host supplies transport, policy and lifecycle.

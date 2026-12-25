@@ -124,3 +124,12 @@
     --ait-field-gap: 10px; --ait-section-gap: 12px; --ait-panel-pad: 12px;
   }
 }
+.ait-assistant-options select{width:100%;min-width:0;margin-bottom:8px;box-sizing:border-box}
+.ait-assistant-options :is(input:not([type=checkbox]),select){margin-top:4px;min-height:32px}
+.ait-assistant-options input[readonly]{color:var(--ait-subtle)}
+.ait-assistant-options label{font-size:13px}
+.ait-assistant-options details{border-block:1px solid var(--ait-line);padding-block:7px}
+.ait-assistant-options .ait-assistant-share{display:flex;align-items:center;gap:6px}
+.ait-assistant-preview{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ait-subtle);padding:6px;border-left:2px solid var(--ait-accent)}
+.ait-assistant .ait-assistant-suggestion{white-space:normal;text-align:left;max-width:100%;font-size:13px;margin:3px 4px 3px 0}
+.ait-assistant-log [role=alert]{font-size:13px;border-left:3px solid #d19141;padding-inline:7px}

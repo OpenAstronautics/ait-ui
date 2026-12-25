@@ -9,39 +9,64 @@ export interface AssistantPanelProps {
   labels:AssistantLabels;
   messages:readonly {role:"user"|"assistant";text:string}[];
   busy:boolean; error?:string; allowRemote?:boolean; allowContext?:boolean; prefix?:string;
-  onSend:(question:string,connection:{endpoint:string;model:string;credential:string;include:boolean})=>void;
+  providers?:readonly {id:string;label:string;endpoint:string;model:string;requiresKey?:boolean;hint?:string;placeholder?:string}[];
+  suggestions?:readonly string[];
+  contextPreview?:string;
+  onSend:(question:string,connection:{provider?:string;endpoint:string;model:string;credential:string;include:boolean})=>void;
   onCancel:()=>void; onClear:()=>void;
 }
 /** The host owns lifecycle, authorization, transport and message content. */
 export function AssistantPanel(p:AssistantPanelProps){
   const l=p.labels, id=p.prefix??"ait";
   const [draft,write]=useState(""), [endpoint,setEndpoint]=useState(""), [model,setModel]=useState("");
-  const [include,setInclude]=useState(false), secret=useRef<HTMLInputElement>(null), log=useRef<HTMLDivElement>(null);
-  const remote=!!p.allowRemote&&!!endpoint.trim();
+  const [mode,setMode]=useState(""),[include,setInclude]=useState(false);
+  const secret=useRef<HTMLInputElement>(null), log=useRef<HTMLDivElement>(null);
+  const provider=p.providers?.find(item=>item.id===mode);
+  const remote=!!p.allowRemote&&(p.providers?!!provider:!!endpoint.trim());
   useEffect(()=>{if(log.current)log.current.scrollTop=log.current.scrollHeight},[p.messages,p.busy]);
+  function resetDisclosure(){
+    setInclude(false);
+    if(secret.current)secret.current.value="";
+  }
+  function choose(value:string){
+    const next=p.providers?.find(item=>item.id===value);
+    resetDisclosure();setMode(value);setModel(next?.model??"");setEndpoint(next?.endpoint??"");
+  }
   function send(){
     if(!draft.trim()||p.busy)return;
-    p.onSend(draft.trim(),{endpoint:remote?endpoint:"",model:remote?model:"",credential:remote?secret.current?.value??"":"",include:remote&&!!p.allowContext&&include});
-    if(!remote||model.trim())write("");
+    const credential=remote?secret.current?.value.trim()??"":"";
+    p.onSend(draft.trim(),{...(remote&&provider?{provider:provider.id}:{}),endpoint:remote?endpoint:"",model:remote?model:"",credential,include:remote&&!!p.allowContext&&include});
+    if(!remote||(endpoint.trim()&&model.trim()&&(!provider?.requiresKey||credential)))write("");
   }
+  const fields=<>
+    <label>{l.endpoint}<input type="url" id={id+"-endpoint"} autoComplete="off" value={endpoint} readOnly={!!provider?.endpoint}
+      disabled={p.busy} placeholder={provider?.placeholder} onChange={e=>{setEndpoint(e.target.value);resetDisclosure()}}/></label>
+    <label>{l.model}<input id={id+"-model"} disabled={p.busy} value={model} onChange={e=>setModel(e.target.value)}/></label>
+    <label>{l.credential}{provider?.requiresKey?" *":""}<input type="password" ref={secret} autoComplete="off" disabled={p.busy} id={id+"-key"}/></label>
+    {provider?.hint&&<p>{provider.hint}</p>}
+  </>;
   return <section className="ait-assistant" aria-label={l.title}>
-    <div className="ait-assistant-head"><strong>{l.title}</strong><small>{remote?l.remote:l.local}</small></div>
-    <div className="ait-assistant-options"><p>{l.description}</p>
-    {p.allowRemote&&<details><summary>{l.connection}</summary>
-      <label>{l.endpoint}<input type="url" id={id+"-endpoint"} autoComplete="off" value={endpoint} onChange={e=>{
-        setEndpoint(e.target.value);setInclude(false);if(secret.current)secret.current.value="";
-      }}/></label>
-      <label>{l.model}<input id={id+"-model"} value={model} onChange={e=>setModel(e.target.value)}/></label>
-      <label>{l.credential}<input type="password" ref={secret} autoComplete="off" id={id+"-key"}/></label>
-      {p.allowContext&&<label><input type="checkbox" checked={include} disabled={!remote} id={id+"-context"} onChange={e=>setInclude(e.target.checked)}/> {l.optIn}</label>}
-    </details>}</div>
+    <div className="ait-assistant-head"><strong>{l.title}</strong><small>{remote?provider?.label??l.remote:l.local}</small></div>
+    <div className="ait-assistant-options">
+      {p.allowRemote&&p.providers&&<select id={id+"-provider"} value={mode} aria-label={l.connection} disabled={p.busy} onChange={e=>choose(e.target.value)}>
+        <option value="">{l.local}</option>
+        {p.providers.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
+      </select>}
+      <p>{l.description}</p>
+      {p.allowRemote&&(!p.providers||remote)&&<details key={mode} open={!!provider}>
+        <summary>{l.connection}</summary>{fields}
+      </details>}
+      {remote&&p.allowContext&&<label className="ait-assistant-share"><input type="checkbox" checked={include} disabled={p.busy} id={id+"-context"} onChange={e=>setInclude(e.target.checked)}/> {l.optIn}</label>}
+      {remote&&p.allowContext&&include&&p.contextPreview&&<div className="ait-assistant-preview" data-user-content="true">{p.contextPreview}</div>}
+    </div>
     <div className="ait-assistant-log" ref={log} role="log" aria-live="polite" id={id+"-chat-history"}>
+      {!p.messages.length&&p.suggestions?.map(text=><button type="button" className="ait-assistant-suggestion" key={text} onClick={()=>write(text)}>{text}</button>)}
       {p.messages.map((m,i)=><div className={"ait-message "+m.role} key={i}><small>{l[m.role]}</small><p data-user-content="true" dir="auto">{m.text}</p></div>)}
       {p.busy&&<p role="status">{l.busy}</p>}{p.error&&<p role="alert">{p.error||l.error}</p>}
     </div>
     <textarea value={draft} maxLength={8000} placeholder={l.prompt} aria-label={l.prompt} id={id+"-question"} rows={3}
       onChange={e=>write(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send()}}}/>
-    <div className="ait-assistant-actions"><button type="button" onClick={p.onClear}>{l.clear}</button>
+    <div className="ait-assistant-actions"><button type="button" onClick={()=>{resetDisclosure();write("");p.onClear()}}>{l.clear}</button>
       {p.busy?<button type="button" onClick={p.onCancel}>{l.cancel}</button>:<button type="button" className="main" id={id+"-ask"} disabled={!draft.trim()} onClick={send}>{l.send}</button>}</div>
   </section>
 }

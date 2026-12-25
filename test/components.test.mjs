@@ -196,3 +196,12 @@ test("the packaged desktop stylesheet exposes scoped responsive settings primiti
   assert.match(css, /\.ait-settings-scroll th\s*\{[^}]*position:\s*sticky/);
   assert.match(css, /@container ait-settings /);
 });
+test("provider picker starts locally, with no credentials or shared context in markup",()=>{
+ const options={labels:{title:"Ask",connection:"Connection",local:"Local"},messages:[],allowRemote:true,
+   providers:[{id:"cloud",label:"Cloud",endpoint:"https://example.invalid",model:"example"}],
+   suggestions:["Review plan"],allowContext:true,contextPreview:"sensitive draft"};
+ const html=renderToStaticMarkup(createElement(AssistantPanel,options));
+ assert.ok(html.includes("ait-provider")&&html.includes("Cloud")&&html.includes("Review plan"));
+ assert.ok(!html.includes("password")&&!html.includes("sensitive draft")&&!html.includes("example.invalid"));
+ assert.ok(!renderToStaticMarkup(createElement(AssistantPanel,{...options,allowRemote:false})).includes("Cloud"));
+});
