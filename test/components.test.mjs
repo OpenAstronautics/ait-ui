@@ -187,3 +187,12 @@ test("assistant messages are text and remote controls require explicit permissio
  const tabs=renderToStaticMarkup(createElement(DockTabs,{items:[{id:"one",title:"First"}],active:"one",closeLabel:"Close",addLabel:"Add"}));
  assert.ok(tabs.includes('aria-selected="true"'));
 });
+test("the packaged desktop stylesheet exposes scoped responsive settings primitives", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../dist/desktop.css", import.meta.url), "utf8");
+  assert.match(css, /\.ait-settings\s*\{[^}]*--ait-field-height:\s*32px;[^}]*container:\s*ait-settings \/ inline-size/);
+  assert.match(css, /\.ait-settings-grid\s*\{[^}]*repeat\(auto-fit,minmax/);
+  assert.match(css, /\.ait-settings-actions\s*\{[^}]*flex-wrap:\s*wrap/);
+  assert.match(css, /\.ait-settings-scroll th\s*\{[^}]*position:\s*sticky/);
+  assert.match(css, /@container ait-settings /);
+});
